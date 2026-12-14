@@ -111,6 +111,18 @@ public class CharField {
         return result;
     }
 
+    public List<Cell> findAllCellsNotContaining(char charToNotFind) {
+        List<Cell> result = new ArrayList<>();
+        for (int r = 0; r < numRows; r++) {
+            for (int c = 0; c < numCols; c++) {
+                if (field[r][c] != charToNotFind) {
+                    result.add(new Cell(r, c));
+                }
+            }
+        }
+        return result;
+    }
+
     public long countInRow(int row, char charToFind) {
         long result = 0;
         for (int c = 0; c < numCols; c++) {

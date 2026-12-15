@@ -36,4 +36,12 @@ public record LongRangeInclusive(long from, long to) {
     public LongRangeInclusive shiftBy(long shift) {
         return shift == 0 ? this : new LongRangeInclusive(from + shift, to + shift);
     }
+
+    public LongRangeInclusive limitMax(long maxInclusive) {
+        return (from > maxInclusive) ? null : (to <= maxInclusive ? this : LongRangeInclusive.of(from, maxInclusive));
+    }
+
+    public LongRangeInclusive limitMin(long minInclusive) {
+        return (to < minInclusive) ? null : (from >= minInclusive ? this : LongRangeInclusive.of(minInclusive, to));
+    }
 }

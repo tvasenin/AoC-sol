@@ -3,7 +3,7 @@ package util;
 public record LongRangeInclusive(long from, long to) {
 
     public LongRangeInclusive {
-        if (to <= from) {
+        if (to < from) {
             throw new IllegalArgumentException();
         }
     }
@@ -16,7 +16,7 @@ public record LongRangeInclusive(long from, long to) {
         if (otherRange == null) {
             return false;
         }
-        boolean isOutside = (otherRange.to <= from) || (otherRange.from >= to);
+        boolean isOutside = (otherRange.to < from) || (otherRange.from > to);
         return !isOutside;
     }
 

@@ -43,6 +43,15 @@ public class CharFieldLinear {
         this.stride = numCols;
     }
 
+    private CharFieldLinear(char[] fieldFrom, int stride) {
+        this.field = fieldFrom;
+        this.stride = stride;
+        this.numRows = fieldFrom.length / stride;
+        if (fieldFrom.length % stride != 0) {
+            throw new IllegalArgumentException("Source length doesn't match stride");
+        }
+    }
+
     private CharFieldLinear(char[][] fieldFrom) {
         this.numRows = fieldFrom.length;
         this.stride = fieldFrom[0].length;
@@ -67,16 +76,21 @@ public class CharFieldLinear {
         this.numRows = otherField.numRows;
         this.stride = otherField.stride;
     }
-//
-//    public CharFieldLinear transpose() {
-//        char[][] newField = new char[numCols][numRows];
-//        for (int r = 0; r < numRows; r++) {
-//            for (int c = 0; c < numCols; c++) {
-//                newField[c][r] = field[r][c];
-//            }
-//        }
-//        return new CharFieldLinear(newField);
-//    }
+
+    public CharFieldLinear transpose() {
+        char[] newField = new char[field.length];
+        int idxSrc = 0;
+        int strideDst = numRows;
+        for (int row = 0; row < numRows; row++) {
+            int idxDst = row;
+            for (int col = 0; col < stride; col++) {
+                newField[idxDst] = field[idxSrc];
+                idxSrc++;
+                idxDst+= strideDst;
+            }
+        }
+        return new CharFieldLinear(newField, strideDst);
+    }
 
     public void copyFrom(CharFieldLinear otherField) {
         if (numRows != otherField.numRows || stride != otherField.stride) {

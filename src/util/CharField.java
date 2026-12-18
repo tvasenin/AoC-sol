@@ -60,6 +60,14 @@ public class CharField {
         return new CharField(newField);
     }
 
+    public CharField pad(int borderSize, char borderFill) {
+        CharField paddedCopy = new CharField(numRows + borderSize * 2, numCols + borderSize * 2, borderFill);
+        for (int srcRow = 0; srcRow < numRows; srcRow++) {
+            System.arraycopy(field[srcRow], 0, paddedCopy.field[borderSize + srcRow], borderSize, numCols);
+        }
+        return paddedCopy;
+    }
+
     public int getNumRows() {
         return numRows;
     }

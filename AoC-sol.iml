@@ -15,5 +15,6 @@
     <orderEntry type="library" name="jgrapht.io" level="project" />
     <orderEntry type="library" name="apache.commons.math3" level="project" />
     <orderEntry type="library" name="tools.aqua.z3.turnkey" level="project" />
+    <orderEntry type="library" name="It.unimi.dsi.fastutil" level="project" />
   </component>
 </module>

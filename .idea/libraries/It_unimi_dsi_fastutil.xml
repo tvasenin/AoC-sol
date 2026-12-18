@@ -1,0 +1,14 @@
+<component name="libraryTable">
+  <library name="It.unimi.dsi.fastutil" type="repository">
+    <properties maven-id="It.unimi.dsi:fastutil:8.5.19" />
+    <CLASSES>
+      <root url="jar://$MAVEN_REPOSITORY$/it/unimi/dsi/fastutil/8.5.19/fastutil-8.5.19.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$MAVEN_REPOSITORY$/it/unimi/dsi/fastutil/8.5.19/fastutil-8.5.19-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$MAVEN_REPOSITORY$/it/unimi/dsi/fastutil/8.5.19/fastutil-8.5.19-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

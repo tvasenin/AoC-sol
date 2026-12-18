@@ -3,6 +3,7 @@ package util;
 import org.apache.commons.lang3.ArrayUtils;
 
 import java.util.Arrays;
+import java.util.BitSet;
 import java.util.List;
 
 public class CharFieldLinear {
@@ -146,6 +147,10 @@ public class CharFieldLinear {
 
     public int findFirstCellIdx(char charToFind) {
         return ArrayUtils.indexOf(field, charToFind);
+    }
+
+    public BitSet findAllCellIndices(char charToFind) {
+        return ArrayUtils.indexesOf(field, charToFind);
     }
 
     public boolean isWithinField(Cell cell) {

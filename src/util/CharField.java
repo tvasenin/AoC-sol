@@ -119,6 +119,21 @@ public class CharField {
         return result;
     }
 
+    public List<Cell> findAllCells(char ...charsToFind) {
+        List<Cell> result = new ArrayList<>();
+        for (int row = 0; row < numRows; row++) {
+            char[] rowArr = field[row];
+            for (int col = 0; col < numCols; col++) {
+                char val = rowArr[col];
+                if (ArrayUtils.contains(charsToFind, val)) {
+                    result.add(new Cell(row, col));
+                    break;
+                }
+            }
+        }
+        return result;
+    }
+
     public List<Cell> findAllCellsNotContaining(char charToNotFind) {
         List<Cell> result = new ArrayList<>();
         for (int r = 0; r < numRows; r++) {
